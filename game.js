@@ -145,7 +145,9 @@ export function getAttackDamage(state, useSkill = false) {
   const opponent = state.players[1 - state.turn];
   const skill = useSkill ? activeBeast(player).skill : null;
   const shield = skill?.effect === 'pierce' ? 0 : activeBeast(opponent).shield;
-  return Math.max(0, attackPower(player, opponent, skill) - shield);
+  const power = attackPower(player, opponent, skill);
+  const openingPenalty = Number(state.turnNumber === 1 && power >= 3);
+  return Math.max(0, power - openingPenalty - shield);
 }
 
 function finish(state, winner, reason) {
