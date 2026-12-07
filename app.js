@@ -1,4 +1,5 @@
 import { BEASTS, SUPPORTS, SOURCE_URL } from "./cards.js";
+import { ARTWORK, COMMONS_FILE } from "./artwork.js";
 import {
   PLAYER_NAMES, MAX_TURNS, MAX_SPIRIT, createGame, useSupport, switchBeast,
   attack, adjudicate, hasAdvantage, getAttackDamage
@@ -42,16 +43,19 @@ function side(player) {
   return player === 0 ? "vermillion" : "jade";
 }
 
-function landscape() {
-  return '<div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>';
+function beastPicture(beast) {
+  const landscape = '<span class="landscape" aria-hidden="true"><i></i><i></i><i></i></span>';
+  const art = ARTWORK[beast.id];
+  return art
+    ? `${landscape}<span class="beast-picture" style="--picture: url('./assets/beasts/${beast.id}.webp')" aria-hidden="true"></span>`
+    : `${landscape}<span class="beast-glyph" aria-hidden="true">${[...beast.name][0]}</span>`;
 }
 
 function card(beast, selected = 0) {
   return `<button type="button" class="beast-card" data-element="${beast.element}" data-pick="${beast.id}"
     aria-pressed="${Boolean(selected)}" aria-label="${beast.name}，${beast.element}屬性，生命 ${beast.hp}，攻擊 ${beast.attack}。${beast.skill.name}，靈力 ${beast.skill.cost}，${beast.skill.text}">
     <span class="card-art">
-      ${landscape()}
-      <span class="card-glyph" aria-hidden="true">${[...beast.name][0]}</span>
+      ${beastPicture(beast)}
       ${elementMark(beast.element)}
       ${selected ? `<span class="card-order">${selected === 1 ? "出戰" : `後備 ${selected - 1}`}</span>` : ""}
     </span>
@@ -118,7 +122,7 @@ function combatant(player, activeTurn) {
   return `<section class="combatant" data-element="${beast.element}" data-side="${side(player)}" aria-label="${PLAYER_NAMES[player]}出戰神獸">
     <div class="fighter-top"><span><span class="side-dot"></span>${PLAYER_NAMES[player]}</span>
       <span>${beast.hp === 0 ? "已敗陣" : activeTurn ? "行動中" : "出戰中"}</span></div>
-    <div class="fighter-art">${landscape()}<span class="fighter-glyph" aria-hidden="true">${[...beast.name][0]}</span>${elementMark(beast.element)}</div>
+    <div class="fighter-art">${beastPicture(beast)}${elementMark(beast.element)}</div>
     <div class="fighter-info">
       <div class="fighter-name"><h3>${beast.name}</h3><span>${beast.chapter}</span></div>
       <div class="life-label"><span>生命 ${beast.hp} / ${beast.maxHp}</span><span>攻擊 ${beast.attack}${beast.shield ? ` · 護盾 ${beast.shield}` : ""}</span></div>
@@ -233,11 +237,16 @@ function openRules() {
 function openCodex() {
   referenceTitle.textContent = "卡牌圖鑑";
   referenceContent.innerHTML = `<p class="reference-intro">${BEASTS.length} 張神獸牌 · ${SUPPORTS.length} 張輔助牌。數值、五行與技能為本遊戲設定。</p>
-    <h3>神獸</h3><div class="lore-list">${cardPool.map(beast => `<article>
-      ${elementMark(beast.element)}<div><h4>${beast.name}</h4><p>${beast.lore}</p>
-      <a href="${SOURCE_URL}/${encodeURIComponent(beast.chapter)}" target="_blank" rel="noopener noreferrer">《${beast.chapter}》</a>
-      <p>${beast.skill.name} · 靈力 ${beast.skill.cost} · ${beast.skill.text}</p></div>
-    </article>`).join("")}</div><h3>道具與事件</h3>
+    <h3>神獸</h3><div class="lore-list">${cardPool.map(beast => {
+      const art = ARTWORK[beast.id];
+      const artSource = art && COMMONS_FILE + encodeURIComponent(art.commonsFile.replaceAll(" ", "_"));
+      return `<article>
+        ${elementMark(beast.element)}<div><h4>${beast.name}</h4><p>${beast.lore}</p>
+        <a href="${SOURCE_URL}/${encodeURIComponent(beast.chapter)}" target="_blank" rel="noopener noreferrer">《${beast.chapter}》</a>
+        <p>${beast.skill.name} · 靈力 ${beast.skill.cost} · ${beast.skill.text}</p>
+        ${art ? `<p class="art-credit">${art.credit} · <a href="${artSource}" target="_blank" rel="noopener noreferrer">圖源（公有領域）</a></p>` : ""}</div>
+      </article>`;
+    }).join("")}</div><h3>道具與事件</h3>
     <div class="lore-list">${SUPPORTS.map(entry => `<article><div><h4>${entry.name} <small>${entry.type}</small></h4><p>${entry.text}</p></div></article>`).join("")}</div>`;
   reference.showModal();
 }
