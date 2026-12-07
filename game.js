@@ -47,7 +47,7 @@ function createPlayer(ids, random) {
     active: 0,
     hand: [],
     deck: shuffle([...SUPPORTS, ...SUPPORTS], random),
-    spirit: 0,
+    spirit: 1,
     boost: 0,
   };
   draw(player, INITIAL_HAND);
@@ -60,12 +60,11 @@ export function createGame(teams, random = Math.random) {
   }
 
   const players = teams.map((ids) => createPlayer(ids, random));
-  players[0].spirit = 1;
   return {
     players,
     turn: 0,
     turnNumber: 1,
-    log: [`${PLAYER_NAMES[0]}先攻。雙方各有 5 張手牌。`],
+    log: [`${PLAYER_NAMES[0]}先攻。${PLAYER_NAMES[1]}開局多 1 點靈力，雙方各有 5 張手牌。`],
     usedSupport: false,
     usedSwitch: false,
     result: null,

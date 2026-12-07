@@ -220,7 +220,7 @@ function openRules() {
   referenceContent.innerHTML = `
     <ol class="rules">
       <li><strong>編隊</strong><p>每人各選三位不同神獸。第一位出戰，後兩位依序後備。朱方先手，雙方各有五張起始手牌。</p></li>
-      <li><strong>準備</strong><p>每回合抽一張牌、獲得 1 靈力，靈力上限 5。首回合先手沿用五張起始手牌。可打出一張道具或事件，也可免費換上一位存活神獸，各限一次。</p></li>
+      <li><strong>準備</strong><p>每回合抽一張牌、獲得 1 靈力，靈力上限 5。首回合先手沿用五張起始手牌。青方開局額外帶 1 點靈力，首次行動時照常獲得回合靈力。可打出一張道具或事件，也可免費換上一位存活神獸，各限一次。</p></li>
       <li><strong>交鋒</strong><p>普通攻擊用神獸的攻擊力，技能按牌面消耗靈力。五行剋制使傷害加 1，護盾最多 3 點，可抵銷下一次非穿透攻擊的傷害。攻擊結算後交棒。</p>
       <div class="element-cycle" aria-label="金剋木、木剋土、土剋水、水剋火、火剋金">${[...ORDER, ORDER[0]].map(elementMark).join("<span>剋</span>")}</div></li>
       <li><strong>勝負</strong><p>神獸敗陣後由第一位存活的後備補位，擊敗對手三位神獸即獲勝。8 分鐘或 24 回合到時，比存活數，再比剩餘總生命，兩者皆同則平手。</p></li>
