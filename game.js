@@ -137,7 +137,7 @@ function attackPower(player, opponent, skill) {
   const base = skill?.effect === 'strike' || skill?.effect === 'pierce'
     ? skill.amount
     : attacker.attack;
-  return base + advantage + player.boost;
+  return base + (skill?.damageModifier ?? 0) + advantage + player.boost;
 }
 
 export function getAttackDamage(state, useSkill = false) {

@@ -93,7 +93,10 @@ export const BEASTS = [
   {
     id: 'xihe', name: '羲和', element: '火', chapter: '大荒南經',
     lore: '羲和生了十個太陽，在甘淵為它們沐浴。', hp: 8, attack: 3,
-    skill: { name: '甘淵浴日', cost: 2, effect: 'charge', amount: 3, text: '攻擊並獲得 3 點靈力。' },
+    skill: {
+      name: '甘淵浴日', cost: 2, effect: 'charge', amount: 3, damageModifier: -1,
+      text: '攻擊傷害減 1，並獲得 3 點靈力。',
+    },
   },
   {
     id: 'fenghuang', name: '鳳皇', element: '火', chapter: '南山經',
