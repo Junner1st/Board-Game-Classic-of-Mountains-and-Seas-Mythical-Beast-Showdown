@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d1c">
+  <meta name="description" content="山海經神獸對決。在同一部裝置選三位神獸，以五行與靈力一決勝負。">
+  <title>山海經｜神獸對決</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">山<br>海</span>
+        <div><h1>山海經 <span>神獸對決</span></h1><p>同機雙人卡牌對戰</p></div>
+      </div>
+      <nav aria-label="對局資源">
+        <button class="quiet" type="button" data-action="codex">卡牌圖鑑</button>
+        <button class="quiet" type="button" data-action="rules">遊戲規則</button>
+      </nav>
+    </div>
+  </header>
+  <main id="game"></main>
+  <dialog id="reference" aria-labelledby="reference-title">
+    <div class="dialog-head">
+      <h2 id="reference-title"></h2>
+      <form method="dialog"><button class="quiet" type="submit" aria-label="關閉視窗">關閉</button></form>
+    </div>
+    <div id="reference-content" class="dialog-body"></div>
+  </dialog>
+  <noscript>請啟用 JavaScript 以遊玩山海經神獸對決。</noscript>
+</body>
+</html>
